@@ -21,6 +21,51 @@ Evidence-backed, conflict-aware memory that Claude Code and Codex read and write
 
 ---
 
+> **E-BRAIN in ONE FOR ALL.** E-BRAIN was first built for the SNH-AI-03 Hackathon 2026. In ONE FOR ALL it is the
+> memory layer: the voice agent stores what a caller says together with the exact quote, and a correction such as
+> "actually, make that five people" becomes a recorded *replace* instead of a silent overwrite. The contest notebook
+> runs a compact version of the same `mvp-1` rules.
+
+## One project, three repositories
+
+**ONE FOR ALL** is Team SIX7's voice-first assistant for the
+**[Gradium × TensorTonic Voice Challenge](https://www.tensortonic.com/contests/gradium-voice-challenge)**
+(20 Nov – 20 Dec 2026). It is one product split across three repositories:
+
+| Repository | Part | What it does |
+|---|---|---|
+| [`one-for-all-web`](https://github.com/thedgarg31/one-for-all-web) | **Face** | Next.js web app: voice workspace, Reader mode, Caps Lock dictation, approvals, history |
+| [`one-for-all-api`](https://github.com/thedgarg31/one-for-all-api) | **Voice and brain** | Backend and the **contest notebook**: Gradium text-to-speech (HTTP and streaming), speech-to-text, voice design, pronunciation dictionary, the voice agent |
+| [`ebrain`](https://github.com/thedgarg31/ebrain-SNH-AI-03-Hackhathon-2026-) | **Memory** | E-BRAIN: evidence-backed, conflict-aware memory. Every fact keeps the quote that proves it, and corrections are shown, never silently overwritten |
+
+```mermaid
+flowchart LR
+  caller(["Caller audio / pasted text"]) --> web["one-for-all-web<br/>Reader · voice workspace"]
+  web --> api["one-for-all-api<br/>voice agent"]
+  api -- "speech-to-text" --> gradium[("Gradium")]
+  api -- "facts + quotes" --> ebrain["E-BRAIN<br/>memory engine"]
+  ebrain -- "answer + evidence" --> api
+  api -- "speakable text → streaming TTS" --> gradium
+  gradium -- "voice" --> web
+```
+
+**The judged entry** is our TensorTonic contest notebook. Its source is in
+[`one-for-all-api/notebooks/gradium-voice-challenge`](https://github.com/thedgarg31/one-for-all-api/tree/main/notebooks/gradium-voice-challenge),
+with its own README.
+
+### Team SIX7
+
+| Who | Contribution |
+|---|---|
+| **Daksh Garg** ([@thedgarg31](https://github.com/thedgarg31)) | Co-built the whole project with Jai: voice pipeline, agent, frontend, memory, notebook and docs |
+| **Jai Vardhan** ([@jvsing](https://github.com/jvsing)) | Co-built the whole project with Daksh: voice pipeline, agent, frontend, memory, notebook and docs |
+| **Aryan Balhara** | Smaller contributions |
+
+Daksh and Jai worked on the code together and often pushed from Jai's GitHub account, so the commit history
+shows `jvsing` for work done by both of them.
+
+---
+
 ## Context
 
 Every AI coding session starts from zero. A decision made on Monday in one agent is unknown to a different agent on
@@ -427,5 +472,7 @@ own licences (see the third-party notices in the application).
 
 ## Author and acknowledgements
 
-Built and owned by [@jvsing](https://github.com/jvsing). Developed with AI coding agents (Claude Code and Codex) under the
-owner's direction. Built on FastAPI, React, PostgreSQL, Supabase, the Model Context Protocol and Render.
+Built by **Daksh Garg** ([@thedgarg31](https://github.com/thedgarg31)) and **Jai Vardhan** ([@jvsing](https://github.com/jvsing)),
+with smaller contributions from **Aryan Balhara** (Team SIX7). Most commits were pushed from Jai's account. Developed with AI
+coding agents (Claude Code and Codex) under the team's direction. Built on FastAPI, React, PostgreSQL, Supabase, the Model
+Context Protocol and Render.
